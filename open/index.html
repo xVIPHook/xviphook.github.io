@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1010">
+  <meta name="description" content="Open app scope or provider configuration directly in the xVIPHook Android manager.">
+  <title>Open in xVIPHook</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .open-main {
+      min-height: calc(100vh - 180px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px 64px;
+    }
+    .open-card {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 26px;
+      padding: 32px 28px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .open-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .open-head img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: #141c1b;
+      border: 1px solid var(--line);
+      padding: 6px;
+      flex-shrink: 0;
+    }
+    .open-head h1 {
+      font-size: clamp(24px, 4.5vw, 30px);
+      margin: 4px 0 0;
+      letter-spacing: -0.03em;
+    }
+    .open-pkg-pill {
+      display: inline-block;
+      margin: 6px 0 14px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(195, 245, 176, 0.1);
+      border: 1px solid rgba(195, 245, 176, 0.28);
+      color: var(--mint);
+      font: 13px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+      word-break: break-all;
+    }
+    .open-uri-box {
+      background: #070c09;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #c9e5cd;
+      font: 12.5px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+      word-break: break-all;
+      margin: 14px 0 20px;
+    }
+    .open-cta {
+      width: 100%;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .open-sub-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .open-sub-actions .button {
+      flex: 1;
+      min-width: 140px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .open-input-row {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .open-input-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #070c09;
+      color: var(--ink);
+      font: 14px ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .open-input-row input:focus {
+      outline: 2px solid var(--mint);
+      outline-offset: 2px;
+    }
+    .open-tip {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(195, 245, 176, 0.06);
+      border-left: 2px solid rgba(195, 245, 176, 0.45);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .open-tip strong {
+      color: var(--ink);
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav glass">
+    <a class="brand" href="../"><img src="../assets/icon.png" width="32" height="32" alt="">xVIPHook</a>
+    <nav aria-label="Main navigation">
+      <a href="../#guide">Guide</a>
+      <a href="../#providers">Providers</a>
+      <a class="nav-download" href="https://github.com/NKR00711/xVIPHook/releases">Download</a>
+    </nav>
+  </header>
+
+  <main id="main" class="open-main">
+    <section class="open-card glass" aria-labelledby="open-title">
+      <div class="open-head">
+        <img src="../assets/icon.png" width="52" height="52" alt="xVIPHook">
+        <div>
+          <p class="eyebrow" style="margin:0;">APP SCOPE LAUNCHER</p>
+          <h1 id="open-title">Open in xVIPHook</h1>
+        </div>
+      </div>
+
+      <div id="launcherView" class="hidden">
+        <p id="appSubtitle" style="margin:0 0 6px;">Opening target app details and scope prompt inside xVIPHook:</p>
+        <div id="pkgPill" class="open-pkg-pill hidden"></div>
+
+        <div id="uriBox" class="open-uri-box"></div>
+
+        <a id="primaryOpenBtn" class="button primary open-cta" href="#">Open in xVIPHook</a>
+
+        <div class="open-sub-actions">
+          <a id="intentBtn" class="button secondary" href="#">Android Intent</a>
+          <button id="copyUriBtn" type="button" class="button secondary">Copy Deep Link</button>
+        </div>
+
+        <p class="open-tip">
+          <strong>Inside Telegram's built-in browser?</strong> Telegram's in-app viewer sometimes blocks custom app links. Tap <strong>⋮ → Open in Browser</strong> (Chrome / system browser), then tap <strong>Open in xVIPHook</strong>.
+        </p>
+      </div>
+
+      <div id="manualView" class="hidden">
+        <p style="margin:0;">Enter an Android package name to generate and open its xVIPHook deep link directly on your device:</p>
+        <form id="manualForm" class="open-input-row">
+          <input id="manualPkgInput" type="text" placeholder="e.g. com.example.app" autocomplete="off" autocapitalize="off" required>
+          <button type="submit" class="button primary">Launch</button>
+        </form>
+        <p class="open-tip">
+          Example link: <code>xviphook://app/com.example.app?requestScope=1</code>
+        </p>
+      </div>
+
+      <div id="errorView" class="hidden">
+        <p style="color:#fca5a5;margin:0 0 14px;">The provided app link or URI scheme is invalid or unsupported.</p>
+        <a href="../" class="button secondary">Back to xVIPHook</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a class="brand" href="../"><img src="../assets/icon.png" width="28" height="28" alt="">xVIPHook</a>
+    <p>Made by NKR. For the way you use your apps.</p>
+    <div>
+      <a href="https://github.com/NKR00711/xVIPHook">GitHub</a>
+      <a href="https://github.com/NKR00711/xVIPHook/releases">Releases</a>
+      <a href="https://t.me/xVIPHookBot">Bot</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var BLOCKED_SCHEMES = ['javascript:', 'data:', 'vbscript:', 'file:', 'blob:'];
+
+      function isSafeUri(uri) {
+        if (!uri || typeof uri !== 'string') return false;
+        var trimmed = uri.trim();
+        var lower = trimmed.toLowerCase();
+        for (var i = 0; i < BLOCKED_SCHEMES.length; i++) {
+          if (lower.indexOf(BLOCKED_SCHEMES[i]) === 0) return false;
+        }
+        return /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed);
+      }
+
+      function buildIntentUri(customUri) {
+        if (!customUri) return '#';
+        if (/^intent:\/\//i.test(customUri)) return customUri;
+        var match = customUri.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\/(.*)$/);
+        if (!match) return customUri;
+        var scheme = match[1];
+        var rest = match[2];
+        return 'intent://' + rest + '#Intent;scheme=' + encodeURIComponent(scheme) + ';end';
+      }
+
+      var searchParams = new URLSearchParams(window.location.search);
+      if (!searchParams.toString() && window.location.hash && window.location.hash.length > 1) {
+        searchParams = new URLSearchParams(window.location.hash.slice(1));
+      }
+
+      var rawTarget = (searchParams.get('target') || searchParams.get('url') || '').trim();
+      var pkg = (searchParams.get('pkg') || searchParams.get('package') || '').trim();
+      var appName = (searchParams.get('name') || '').trim();
+      var reqScope = searchParams.get('requestScope');
+
+      var titleEl = document.getElementById('open-title');
+      var subtitleEl = document.getElementById('appSubtitle');
+      var pkgPill = document.getElementById('pkgPill');
+      var uriBox = document.getElementById('uriBox');
+      var primaryBtn = document.getElementById('primaryOpenBtn');
+      var intentBtn = document.getElementById('intentBtn');
+      var copyBtn = document.getElementById('copyUriBtn');
+      var launcherView = document.getElementById('launcherView');
+      var manualView = document.getElementById('manualView');
+      var errorView = document.getElementById('errorView');
+
+      var targetUri = '';
+      if (rawTarget) {
+        targetUri = rawTarget;
+      } else if (pkg) {
+        var qs = reqScope === '0' ? '' : '?requestScope=1';
+        targetUri = 'xviphook://app/' + encodeURIComponent(pkg) + qs;
+      }
+
+      if (!rawTarget && !pkg) {
+        manualView.classList.remove('hidden');
+        var manualForm = document.getElementById('manualForm');
+        var manualInput = document.getElementById('manualPkgInput');
+        if (manualForm && manualInput) {
+          manualForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var val = manualInput.value.trim();
+            if (!val) return;
+            window.location.search = '?pkg=' + encodeURIComponent(val) + '&requestScope=1';
+          });
+        }
+        return;
+      }
+
+      if (!isSafeUri(targetUri)) {
+        errorView.classList.remove('hidden');
+        return;
+      }
+
+      if (appName) {
+        titleEl.textContent = 'Open ' + appName;
+        subtitleEl.textContent = 'Tap below to open ' + appName + ' inside xVIPHook on your device:';
+      }
+
+      if (pkg) {
+        pkgPill.textContent = pkg;
+        pkgPill.classList.remove('hidden');
+      }
+
+      uriBox.textContent = targetUri;
+      primaryBtn.href = targetUri;
+      intentBtn.href = buildIntentUri(targetUri);
+
+      launcherView.classList.remove('hidden');
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(targetUri).then(function () {
+              copyBtn.textContent = 'Copied!';
+              setTimeout(function () { copyBtn.textContent = 'Copy Deep Link'; }, 2200);
+            });
+          }
+        });
+      }
+
+      // Attempt automatic handoff when opened in a real system browser
+      setTimeout(function () {
+        try {
+          window.location.href = targetUri;
+        } catch (e) {}
+      }, 120);
+    })();
+  </script>
+</body>
+</html>
