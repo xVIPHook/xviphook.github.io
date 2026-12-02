@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "provider": {
+    "id": "nkr.xviphook",
+    "name": "xVIPHook Configs",
+    "description": "Simple Hook Configs for xVIPHook.",
+    "author": "NKR",
+    "website": "https://xviphook.github.io",
+    "iconUrl": "https://github.com/NKR00711/xVIPHook/blob/main/xVIPHook.png?raw=true"
+  },
+  "configs": [
+    {
+      "id": "video-watermark-remover-xvip",
+      "name": "Video Watermark Remover Premium",
+      "description": "Returns true from a matching method.",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "updatedAt": "2026-12-01",
+      "changelog": "Initial config.",
+      "downloadUrl": "https://xviphook.github.io/configs/video-watermark-remover-xvip.json",
+      "apps": [
+        {
+          "packageName": "video.watermaker.remover.logo.videowatermark",
+          "name": "Watermark remover, Logo eraser"
+        }
+      ]
+    }
+  ]
+}

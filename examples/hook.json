@@ -1,0 +1,23 @@
+{
+  "packages": [
+    "com.example.app"
+  ],
+  "config": {
+    "methods": [
+      {
+        "name": "Enable example feature",
+        "action": "RETURN_TRUE",
+        "matcher": {
+          "accessFlags": [
+            "PUBLIC",
+            "STATIC"
+          ],
+          "returns": "Z",
+          "usingStrings": [
+            "example_feature"
+          ]
+        }
+      }
+    ]
+  }
+}

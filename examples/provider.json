@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "provider": {
+    "id": "example.creator",
+    "name": "Example Hooks",
+    "description": "An illustrative provider catalogue.",
+    "author": "Example creator",
+    "website": "https://example.com",
+    "iconUrl": "https://example.com/images/provider.png"
+  },
+  "configs": [
+    {
+      "id": "example-feature-toggle",
+      "name": "Example feature toggle",
+      "description": "Example only; replace with your own tested hook.",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "downloadUrl": "https://example.com/configs/feature.json",
+      "apps": [
+        {
+          "packageName": "com.example.app",
+          "name": "Example App"
+        }
+      ]
+    }
+  ]
+}
