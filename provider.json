@@ -10,18 +10,18 @@
   },
   "configs": [
     {
-      "id": "video-watermark-remover-xvip",
-      "name": "Video Watermark Remover Premium",
-      "description": "Returns true from a matching method.",
+      "id": "droom.sleepIfUCan-xvip",
+      "name": "Alarmy Ad Remove",
+      "description": "Remove Ads from Alarmy.",
       "versionCode": 1,
       "versionName": "1.0.0",
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-06",
       "changelog": "Initial config.",
-      "downloadUrl": "https://xviphook.github.io/configs/video-watermark-remover-xvip.json",
+      "downloadUrl": "https://xviphook.github.io/configs/alarmy.json",
       "apps": [
         {
-          "packageName": "video.watermaker.remover.logo.videowatermark",
-          "name": "Watermark remover, Logo eraser"
+          "packageName": "droom.sleepIfUCan",
+          "name": "Alarmy"
         }
       ]
     }

@@ -1,0 +1,27 @@
+{
+  "packages": ["droom.sleepIfUCan"],
+  "config": {
+    "methods": [
+      {
+        "name": "Premium and remove-ads checks",
+        "action": "RETURN_TRUE",
+        "matchers": [
+          {
+            "definingClass": "Lkn/e;",
+            "name": "d",
+            "returns": "Z",
+            "parameters": [],
+            "accessFlags": ["PUBLIC", "FINAL"]
+          },
+          {
+            "definingClass": "Lkn/e;",
+            "name": "e",
+            "returns": "Z",
+            "parameters": [],
+            "accessFlags": ["PUBLIC", "FINAL"]
+          }
+        ]
+      }
+    ]
+  }
+}
