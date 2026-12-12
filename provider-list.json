@@ -3,5 +3,10 @@
     "name": "xVIPHook Configs",
     "iconUrl": "https://xviphook.github.io/assets/icon.png",
     "providerUrl": "https://xviphook.github.io/provider.json"
-  }
+  },{
+  "name": "Chapter 4 xVIPHooks",
+  "iconUrl": "https://raw.githubusercontent.com/marksande53/Chapter-4-xviphooks/main/icon.jpg",
+  "providerUrl": "https://raw.githubusercontent.com/marksande53/Chapter-4-xviphooks/main/catalogue.json"
+}
+
 ]
